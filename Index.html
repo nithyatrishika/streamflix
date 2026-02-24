@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamFlix - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #141414;
+            color: #fff;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+
+        nav.scrolled {
+            background: #141414;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e50914;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e5e5e5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #b3b3b3;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-icon, .notifications, .profile {
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .profile-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            background: linear-gradient(135deg, #e50914, #b20710);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin-top: 100px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-play {
+            background: #fff;
+            color: #000;
+        }
+
+        .btn-play:hover {
+            background: rgba(255,255,255,0.75);
+        }
+
+        .btn-info {
+            background: rgba(109,109,110,0.7);
+            color: #fff;
+        }
+
+        .btn-info:hover {
+            background: rgba(109,109,110,0.4);
+        }
+
+        /* Movie Rows */
+        .movie-section {
+            padding: 50px;
+            margin-top: -150px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .row {
+            margin-bottom: 50px;
+        }
+
+        .row h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .movie-row {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+            scrollbar-width: none;
+        }
+
+        .movie-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .movie-card {
+            min-width: 250px;
+            height: 140px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #e50914, #831010);
+            opacity: 0.3;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            z-index: 5;
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px;
+            background: #000;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .footer-links a {
+            color: #808080;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            color: #808080;
+            font-size: 13px;
+            margin-top: 30px;
+        }
+
+        /* Page Indicator */
+        .page-title {
+            position: fixed;
+            top: 100px;
+            left: 50px;
+            font-size: 48px;
+            font-weight: bold;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="logo">STREAMFLIX</div>
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="tv.html">TV Shows</a></li>
+            <li><a href="#movies">Movies</a></li>
+            <li><a href="#latest">New & Popular</a></li>
+            <li><a href="#mylist">My List</a></li>
+            <li><a href="#browse">Browse by Languages</a></li>
+        </ul>
+        <div class="nav-right">
+            <span class="search-icon">🔍</span>
+            <span class="notifications">🔔</span>
+            <div class="profile-img"></div>
+        </div>
+    </nav>
+
+    <div class="hero" id="home">
+        <div class="hero-content">
+            <h1>Epic Adventure</h1>
+            <p>Join an unforgettable journey through breathtaking landscapes and thrilling action. Experience cinema like never before.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-play">▶️ Play</button>
+                <button class="btn btn-info">ℹ️ More Info</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="movie-section">
+        <div class="row">
+            <h2>Trending Now</h2>
+            <div class="movie-row">
+                <div class="movie-card">Movie 1</div>
+                <div class="movie-card">Movie 2</div>
+                <div class="movie-card">Movie 3</div>
+                <div class="movie-card">Movie 4</div>
+                <div class="movie-card">Movie 5</div>
+                <div class="movie-card">Movie 6</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <h2>Top Picks For You</h2>
+            <div class="movie-row">
+                <div class="movie-card">Movie 7</div>
+                <div class="movie-card">Movie 8</div>
+                <div class="movie-card">Movie 9</div>
+                <div class="movie-card">Movie 10</div>
+                <div class="movie-card">Movie 11</div>
+                <div class="movie-card">Movie 12</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <h2>Action Thrillers</h2>
+            <div class="movie-row">
+                <div class="movie-card">Movie 13</div>
+                <div class="movie-card">Movie 14</div>
+                <div class="movie-card">Movie 15</div>
+                <div class="movie-card">Movie 16</div>
+                <div class="movie-card">Movie 17</div>
+                <div class="movie-card">Movie 18</div>
+            </div>
+        </div>
+
+        <div class="row">
+            <h2>Popular on StreamFlix</h2>
+            <div class="movie-row">
+                <div class="movie-card">Movie 19</div>
+                <div class="movie-card">Movie 20</div>
+                <div class="movie-card">Movie 21</div>
+                <div class="movie-card">Movie 22</div>
+                <div class="movie-card">Movie 23</div>
+                <div class="movie-card">Movie 24</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Audio Description</a>
+                <a href="#">Help Center</a>
+                <a href="#">Gift Cards</a>
+                <a href="#">Media Center</a>
+                <a href="#">Investor Relations</a>
+                <a href="#">Jobs</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy</a>
+                <a href="#">Legal Notices</a>
+                <a href="#">Cookie Preferences</a>
+                <a href="#">Corporate Information</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-bottom">
+                © 2025 StreamFlix, Inc.
+            </div>
+        </div>
+    </footer>
+
+        <script>
+        // Movie data
+        const movies = {
+            trending: [
+                { title: "The Witcher", year: 2023, rating: "TV-MA", match: "95% Match", genre: "Fantasy, Adventure", cast: "Henry Cavill, Anya Chalotra", img: "https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=400&h=225&fit=crop", desc: "Geralt of Rivia, a solitary monster hunter, struggles to find his place in a world where people often prove more wicked than beasts." },
+                { title: "Breaking Bad", year: 2022, rating: "TV-MA", match: "98% Match", genre: "Crime, Drama", cast: "Bryan Cranston, Aaron Paul", img: "https://images.unsplash.com/photo-1574267432644-f610c4ce2f1e?w=400&h=225&fit=crop", desc: "A high school chemistry teacher turned methamphetamine manufacturer partners with a former student to secure his family's future." },
+                { title: "The Crown", year: 2023, rating: "TV-14", match: "92% Match", genre: "Drama, History", cast: "Claire Foy, Olivia Colman", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=225&fit=crop", desc: "Follows the political rivalries and romance of Queen Elizabeth II's reign and the events that shaped the second half of the 20th century." },
+                { title: "Dark", year: 2023, rating: "TV-MA", match: "96% Match", genre: "Sci-Fi, Thriller", cast: "Louis Hofmann, Lisa Vicari", img: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&h=225&fit=crop", desc: "A family saga with a supernatural twist, set in a German town where the disappearance of two young children exposes relationships among four families." },
+                { title: "Narcos", year: 2022, rating: "TV-MA", match: "94% Match", genre: "Crime, Drama", cast: "Wagner Moura, Pedro Pascal", img: "https://images.unsplash.com/photo-1535016120720-40c646be5580?w=400&h=225&fit=crop", desc: "Chronicles the life of Colombian drug lord Pablo Escobar and the DEA agents hunting him." }
+            ],
+            popular: [
+                { title: "Money Heist", year: 2023, rating: "TV-MA", match: "93% Match", genre: "Crime, Thriller", cast: "Álvaro Morte, Úrsula Corberó", img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400&h=225&fit=crop", desc: "Eight thieves take hostages and lock themselves in the Royal Mint of Spain as a criminal mastermind manipulates the police." },
+                { title: "Ozark", year: 2023, rating: "TV-MA", match: "91% Match", genre: "Crime, Drama", cast: "Jason Bateman, Laura Linney", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&h=225&fit=crop", desc: "A financial advisor drags his family to the Missouri Ozarks, where he must launder money to appease a drug boss." },
+                { title: "Peaky Blinders", year: 2022, rating: "TV-MA", match: "97% Match", genre: "Crime, Drama", cast: "Cillian Murphy, Paul Anderson", img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=225&fit=crop", desc: "A gangster family epic set in 1900s England, centering on a gang who sew razor blades in the peaks of their caps." },
+                { title: "Vikings", year: 2023, rating: "TV-14", match: "89% Match", genre: "Action, Drama", cast: "Travis Fimmel, Katheryn Winnick", img: "https://images.unsplash.com/photo-1551269901-5c5e14c25df7?w=400&h=225&fit=crop", desc: "Vikings transports us to the brutal world of Ragnar Lothbrok, a Viking warrior and farmer who yearns to explore." },
+                { title: "Black Mirror", year: 2023, rating: "TV-MA", match: "90% Match", genre: "Sci-Fi, Thriller", cast: "Daniel Kaluuya, Jessica Brown Findlay", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=225&fit=crop", desc: "An anthology series exploring a twisted, high-tech multiverse where humanity's greatest innovations clash with darkest instincts." }
+            ],
+            action: [
+                { title: "Extraction", year: 2023, rating: "R", match: "88% Match", genre: "Action, Thriller", cast: "Chris Hemsworth, Rudhraksh Jaiswal", img: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=225&fit=crop", desc: "A black-market mercenary who has nothing to lose is hired to rescue the kidnapped son of an imprisoned international crime lord." },
+                { title: "The Old Guard", year: 2022, rating: "R", match: "85% Match", genre: "Action, Fantasy", cast: "Charlize Theron, KiKi Layne", img: "https://images.unsplash.com/photo-1574267432644-f610c4ce2f1e?w=400&h=225&fit=crop", desc: "A covert team of immortal mercenaries fight to protect the mortal world." },
+                { title: "6 Underground", year: 2023, rating: "R", match: "82% Match", genre: "Action, Thriller", cast: "Ryan Reynolds, Mélanie Laurent", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=225&fit=crop", desc: "Six individuals from around the world become vigilantes to take down notorious criminals." },
+                { title: "Army of the Dead", year: 2023, rating: "R", match: "84% Match", genre: "Action, Horror", cast: "Dave Bautista, Ella Purnell", img: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&h=225&fit=crop", desc: "Following a zombie outbreak in Las Vegas, a group of mercenaries take the ultimate gamble to pull off a heist." },
+                { title: "Red Notice", year: 2022, rating: "PG-13", match: "86% Match", genre: "Action, Comedy", cast: "Dwayne Johnson, Ryan Reynolds", img: "https://images.unsplash.com/photo-1535016120720-40c646be5580?w=400&h=225&fit=crop", desc: "An FBI profiler must partner with a renowned art thief to catch a wanted criminal." }
+            ],
+            drama: [
+                { title: "The Irishman", year: 2023, rating: "R", match: "96% Match", genre: "Crime, Drama", cast: "Robert De Niro, Al Pacino", img: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=400&h=225&fit=crop", desc: "An aging hitman recalls his time with the mob and the intersections with his friend, Jimmy Hoffa." },
+                { title: "Marriage Story", year: 2022, rating: "R", match: "93% Match", genre: "Drama, Romance", cast: "Adam Driver, Scarlett Johansson", img: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&h=225&fit=crop", desc: "A stage director and his actor wife struggle through a grueling divorce that pushes them to extremes." },
+                { title: "Roma", year: 2023, rating: "R", match: "94% Match", genre: "Drama", cast: "Yalitza Aparicio, Marina de Tavira", img: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&h=225&fit=crop", desc: "A story that chronicles a year in the life of a middle-class family in Mexico City in the early 1970s." },
+                { title: "The Two Popes", year: 2022, rating: "PG-13", match: "89% Match", genre: "Drama, History", cast: "Anthony Hopkins, Jonathan Pryce", img: "https://images.unsplash.com/photo-1551269901-5c5e14c25df7?w=400&h=225&fit=crop", desc: "Behind Vatican walls, conservative Pope Benedict and liberal future Pope Francis must find common ground." },
+                { title: "The Trial", year: 2023, rating: "R", match: "91% Match", genre: "Drama, History", cast: "Eddie Redmayne, Sacha Baron Cohen", img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=225&fit=crop", desc: "The story of 7 people on trial stemming from various charges surrounding protests at the 1968 Democratic Convention." }
+            ],
+            comedy: [
+                { title: "The Good Place", year: 2023, rating: "TV-14", match: "92% Match", genre: "Comedy, Fantasy", cast: "Kristen Bell, Ted Danson", img: "https://images.unsplash.com/photo-1594908900066-3f47337549d8?w=400&h=225&fit=crop", desc: "A woman struggles to define what it means to be good after waking up in the afterlife." },
+                { title: "Brooklyn Nine-Nine", year: 2022, rating: "TV-14", match: "90% Match", genre: "Comedy, Crime", cast: "Andy Samberg, Stephanie Beatriz", img: "https://images.unsplash.com/photo-1574267432644-f610c4ce2f1e?w=400&h=225&fit=crop", desc: "Comedy series following the lives of detectives in a fictional Brooklyn precinct." },
+                { title: "Schitt's Creek", year: 2023, rating: "TV-14", match: "95% Match", genre: "Comedy", cast: "Eugene Levy, Catherine O'Hara", img: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&h=225&fit=crop", desc: "After losing their fortune, a family is forced to relocate to a small town they once purchased as a joke." },
+                { title: "Russian Doll", year: 2023, rating: "TV-MA", match: "88% Match", genre: "Comedy, Drama", cast: "Natasha Lyonne, Charlie Barnett", img: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&h=225&fit=crop", desc: "A cynical woman keeps dying and reliving her 36th birthday party." },
+                { title: "Grace and Frankie", year: 2022, rating: "TV-MA", match: "87% Match", genre: "Comedy, Drama", cast: "Jane Fonda, Lily Tomlin", img: "https://images.unsplash.com/photo-1535016120720-40c646be5580?w=400&h=225&fit=crop", desc: "Two women whose husbands are in love with each other forge an unlikely friendship." }
+            ]
+        };
+
+        // Populate movie rows
+        function populateMovies() {
+            Object.keys(movies).forEach(category => {
+                const container = document.getElementById(category);
+                movies[category].forEach(movie => {
+                    const card = document.createElement('div');
+                    card.className = 'movie-card';
+                    card.style.backgroundImage = `url('${movie.img}')`;
+                    card.innerHTML = `
+                        <div class="movie-overlay">
+                            <div class="movie-title">${movie.title}</div>
+                            <div class="movie-info">${movie.year} • ${movie.rating}</div>
+                        </div>
+                    `;
+                    card.onclick = () => openModal(movie);
+                    container.appendChild(card);
+                });
+            });
+        }
+
+        // Modal functions
+        function openModal(movie) {
+            document.getElementById('movieModal').style.display = 'flex';
+            document.getElementById('modalBanner').style.backgroundImage = `url('${movie.img}')`;
+            document.getElementById('modalTitle').textContent = movie.title;
+            document.getElementById('modalMatch').textContent = movie.match;
+            document.getElementById('modalYear').textContent = movie.year;
+            document.getElementById('modalRating').textContent = movie.rating;
+            document.getElementById('modalDesc').textContent = movie.desc;
+            document.getElementById('modalGenre').textContent = movie.genre;
+            document.getElementById('modalCast').textContent = movie.cast;
+        }
+
+        function closeModal() {
+            document.getElementById('movieModal').style.display = 'none';
+        }
+
+        function playVideo() {
+            alert('Playing video... (This would start the video player)');
+        }
+
+        function showInfo() {
+            alert('Showing more info... (This would open detailed information)');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Search functionality
+        document.getElementById('searchBox').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            if (query.length > 2) {
+                console.log('Searching for:', query);
+                // Add search logic here
+            }
+        });
+
+        // Close modal on outside click
+        window.onclick = (e) => {
+            const modal = document.getElementById('movieModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        };
+
+        // Initialize
+        populateMovies();
+    </script>
+</body>
+</html>
